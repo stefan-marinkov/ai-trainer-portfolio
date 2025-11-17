@@ -1,61 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Trainer Portfolio – Chatbot Demo</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-</head>
-<body>
-    <!-- Header -->
-    <header>
-        <div class="logo">AI Trainer Portfolio</div>
-        <nav>
-            <ul>
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#demo">Demo Chat</a></li>
-                <li><a href="#footer">Contact</a></li>
-            </ul>
-        </nav>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Trainer Portfolio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="/">AI Trainer Portfolio</a>
     </header>
 
-    <!-- Hero Section -->
-    <section id="hero">
-        <h1>AI Trainer Portfolio – Chatbot Demo</h1>
-        <p>This project showcases my expertise in training AI chatbots to improve business efficiency across industries. The AI assistant reduces the need for extra support agents, speeds up response times, increases client satisfaction, and shortens issue resolution cycles.</p>
-        <button onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">Try Chat</button>
-    </section>
-
-    <!-- About Section -->
-    <section id="about">
-        <h2>About</h2>
-        <p>I help companies optimize their customer support and business processes by training AI chatbots to handle repetitive tasks, provide fast and accurate responses, and improve overall client satisfaction. By implementing AI solutions, businesses save time, reduce costs, and increase operational efficiency.</p>
-    </section>
-
-    <!-- Demo Chat Section -->
-    <section id="demo">
-        <h2>Demo Chat</h2>
-        <div class="chat-container">
-            <div class="chat-window" id="chatWindow"></div>
-            <select id="categorySelect">
-                <option value="personal">Personal Info</option>
-                <option value="technical">Technical Support</option>
-                <option value="other">Other</option>
-            </select>
-            <input type="text" id="userInput" placeholder="Type your question here...">
-            <button id="sendBtn">Send</button>
-            <button id="resetBtn">Reset Chat</button>
-            <div id="typingIndicator" class="hidden">AI is typing...</div>
+    <main class="container">
+      <section class="chat-card">
+        <div id="chatWindow" class="chat-window">
+          <div class="empty">Start a conversation...</div>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer id="footer">
-        <p>Made by Marko Davidovic</p>
-    </footer>
+        <div class="controls">
+          <div class="categories" id="categoryBar">
+            <button class="chip active" data-cat="personal">Personal</button>
+            <button class="chip" data-cat="technical">Technical</button>
+            <button class="chip" data-cat="other">Other</button>
+          </div>
 
-    <script src="script.js"></script>
-</body>
+          <!-- ROW 1: input on one line + buttons -->
+          <div class="row row-input">
+            <input id="userInput" class="input" placeholder="Type your question here..." autocomplete="off" />
+            <button id="sendBtn" class="btn primary">Send</button>
+            <button id="resetBtn" class="btn">Reset</button>
+          </div>
+
+          <!-- ROW 2: dropdown on its own line -->
+          <div class="dropdown-row">
+            <div class="dropdown" id="questionSelect">
+              <button class="dropdown-trigger" data-trigger aria-expanded="false">
+                <span data-label>Choose a question</span>
+                <span class="chev">▾</span>
+              </button>
+              <ul class="dropdown-menu" data-menu></ul>
+            </div>
+          </div>
+
+          <div id="typingIndicator" class="typing hidden">AI is typing…</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Made by Marko Davidovic • © <span id="year"></span></p>
+      </footer>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
 </html>

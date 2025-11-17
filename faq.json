@@ -1,0 +1,120 @@
+[
+  {
+    "category": "personal",
+    "question": "What is my DOB?",
+    "answer": "Your DOB is stored securely. For demo purposes, let's say January 1, 1990.",
+    "aliases": [
+      "What is my date of birth?",
+      "What's my birth date?",
+      "Tell me my DOB",
+      "My birthday",
+      "DOB",
+      "dob?"
+    ],
+    "keywords": [
+      "dob",
+      "date",
+      "birth",
+      "birthday",
+      "dateofbirth"
+    ],
+    "id": "personal-what-is-my-dob",
+    "createdAt": "2025-11-17T23:00:07.856896Z",
+    "updatedAt": "2025-11-17T23:00:07.856896Z"
+  },
+  {
+    "category": "personal",
+    "question": "Tell me about me",
+    "answer": "You are a valued client. Placeholder AI is here to demonstrate training.",
+    "aliases": [
+      "About me",
+      "Who am I",
+      "Tell me about myself"
+    ],
+    "keywords": [
+      "about",
+      "profile",
+      "me"
+    ],
+    "id": "personal-tell-me-about-me",
+    "createdAt": "2025-11-17T23:00:07.856896Z",
+    "updatedAt": "2025-11-17T23:00:07.856896Z"
+  },
+  {
+    "category": "technical",
+    "question": "App not working",
+    "answer": "Please try restarting the app. If the issue persists, contact support.",
+    "aliases": [
+      "application not working",
+      "app crashes",
+      "app broken"
+    ],
+    "keywords": [
+      "app",
+      "not",
+      "working",
+      "crash",
+      "issue"
+    ],
+    "id": "technical-app-not-working",
+    "createdAt": "2025-11-17T23:00:07.856896Z",
+    "updatedAt": "2025-11-17T23:00:07.856896Z"
+  },
+  {
+    "category": "technical",
+    "question": "How to reset password?",
+    "answer": "Go to Settings → Account → Reset Password.",
+    "aliases": [
+      "reset password",
+      "forgot password",
+      "cant login reset",
+      "how do i change my password"
+    ],
+    "keywords": [
+      "password",
+      "reset",
+      "login",
+      "account",
+      "change"
+    ],
+    "id": "technical-how-to-reset-password",
+    "createdAt": "2025-11-17T23:00:07.856896Z",
+    "updatedAt": "2025-11-17T23:00:07.856896Z"
+  },
+  {
+    "category": "other",
+    "question": "General question",
+    "answer": "This is a placeholder response for other inquiries.",
+    "aliases": [
+      "misc question",
+      "random question",
+      "other question"
+    ],
+    "keywords": [
+      "general",
+      "misc",
+      "other"
+    ],
+    "id": "other-general-question",
+    "createdAt": "2025-11-17T23:00:07.856896Z",
+    "updatedAt": "2025-11-17T23:00:07.856896Z"
+  },
+  {
+    "category": "other",
+    "question": "Help",
+    "answer": "Our AI assistant is here to help with any type of question.",
+    "aliases": [
+      "support",
+      "assistance",
+      "i need help"
+    ],
+    "keywords": [
+      "help",
+      "support",
+      "assist"
+    ],
+    "id": "other-help",
+    "createdAt": "2025-11-17T23:00:07.856896Z",
+    "updatedAt": "2025-11-17T23:00:07.856896Z"
+  }
+]
