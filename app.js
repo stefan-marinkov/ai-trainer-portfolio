@@ -5,15 +5,23 @@ const resetBtn = document.getElementById('resetBtn');
 const userInput = document.getElementById('userInput');
 
 const catBar = document.getElementById('categoryBar');
-const selectRoot = document.getElementById('questionSelect');
-const selectTrigger = selectRoot.querySelector('[data-trigger]');
-const selectMenu = selectRoot.querySelector('[data-menu]');
-const selectLabel = selectRoot.querySelector('[data-label]');
+
+const ddRoot = document.getElementById('questionSelect');
+const ddTrigger = ddRoot.querySelector('[data-dropdown-trigger]');
+const ddMenu = ddRoot.querySelector('[data-dropdown-menu]');
+const ddLabel = ddRoot.querySelector('[data-dropdown-label]');
+
+const navTabs = document.querySelectorAll('.nav-tab');
+const viewChat = document.getElementById('view-chat');
+const viewAbout = document.getElementById('view-about');
+
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 let FAQ = [];
 let categories = [];
-let currentCategory = null;
 let indexByCategory = {};
+let currentScope = 'all';
 
 function norm(s) {
   return s
@@ -25,24 +33,13 @@ function norm(s) {
     .trim();
 }
 
-const PHRASE_MAP = [
-  { from: /\bdate of birth\b/g, to: 'dob' },
-  { from: /\bbirth ?date\b/g, to: 'dob' },
-  { from: /\bbirthday\b/g, to: 'dob' },
-  { from: /\bd\.?o\.?b\.?\b/g, to: 'dob' }
-];
-
 function canonicalize(s) {
-  let t = norm(s);
-  for (const r of PHRASE_MAP) t = t.replace(r.from, r.to);
-  return t.trim();
+  return norm(s);
 }
 
-function buildGroups(query) {
-  const text = canonicalize(query);
-  if (!text) return [];
-  const tokens = text.split(/\s+/);
-  return tokens.map(t => [t]);
+function tokenizeKeywords(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr.map(k => canonicalize(k)).filter(Boolean);
 }
 
 function buildIndex(entries) {
@@ -51,49 +48,44 @@ function buildIndex(entries) {
   categories.forEach(cat => (indexByCategory[cat] = []));
 
   for (const e of entries) {
-    const aliases = Array.isArray(e.aliases) ? e.aliases : [];
-    const keywords = Array.isArray(e.keywords) ? e.keywords : [];
-    const fields = [
-      e.question,
-      ...aliases,
-      ...keywords,
-      e.answer
-    ].filter(Boolean);
-    const hay = canonicalize(fields.join(' '));
+    const kwTokens = new Set(tokenizeKeywords(e.keywords));
     indexByCategory[e.category].push({
       question: e.question,
       answer: e.answer,
-      hay
+      keywords: kwTokens
     });
   }
 }
 
-function entryMatches(entry, groups) {
-  const hay = entry.hay;
-  for (const g of groups) {
-    let hit = false;
-    for (const variant of g) {
-      if (hay.includes(variant)) {
-        hit = true;
-        break;
-      }
+function findAnswerByKeywords(query, scope) {
+  const text = canonicalize(query);
+  if (!text) return null;
+  const tokens = text.split(/\s+/);
+  if (!tokens.length) return null;
+
+  const cats = scope === 'all' ? categories : [scope];
+  const pool = [];
+  for (const c of cats) {
+    const list = indexByCategory[c];
+    if (list) pool.push(...list);
+  }
+  if (!pool.length) return null;
+
+  let best = null;
+  let bestScore = 0;
+
+  for (const entry of pool) {
+    let hits = 0;
+    for (const t of tokens) {
+      if (entry.keywords.has(t)) hits++;
     }
-    if (!hit) return false;
+    if (hits > bestScore) {
+      bestScore = hits;
+      best = entry;
+    }
   }
-  return true;
-}
 
-function findAnswer(query, category) {
-  const cat = category || currentCategory;
-  const entries = indexByCategory[cat] || [];
-  if (!entries.length) return null;
-
-  const groups = buildGroups(query);
-  if (!groups.length) return null;
-
-  for (const entry of entries) {
-    if (entryMatches(entry, groups)) return entry.answer;
-  }
+  if (best && bestScore > 0) return best.answer;
   return null;
 }
 
@@ -107,55 +99,70 @@ function appendMessage(msg, who) {
 }
 
 function handleSend(textOverride, opts = {}) {
-  const text = (textOverride ?? userInput.value).trim();
-  if (!text || !currentCategory) return;
+  const displayText = (textOverride ?? userInput.value).trim();
+  if (!displayText) return;
 
-  appendMessage(text, 'user');
+  appendMessage(displayText, 'user');
   userInput.value = '';
   typingIndicator.classList.remove('hidden');
 
+  const searchText = opts.keyword || displayText;
+
   setTimeout(() => {
     const ans =
-      findAnswer(text, currentCategory) ||
-      "This is a placeholder response. In a real scenario, AI would generate a precise answer.";
+      findAnswerByKeywords(searchText, currentScope) ||
+      'This is a placeholder response. In a real scenario, AI would generate a precise answer.';
     appendMessage(ans, 'ai');
     typingIndicator.classList.add('hidden');
-    if (opts.resetDropdown) selectLabel.textContent = 'Choose a question';
+    if (opts.resetDropdown) ddLabel.textContent = 'Choose a question';
   }, 160);
 }
 
 function populateDropdown() {
-  selectMenu.innerHTML = '';
-  const rows = FAQ.filter(e => e.category === currentCategory);
+  ddMenu.innerHTML = '';
+  let rows;
+  if (currentScope === 'all') rows = FAQ;
+  else rows = FAQ.filter(e => e.category === currentScope);
+
   rows.forEach(e => {
     const li = document.createElement('li');
     const btn = document.createElement('button');
     btn.className = 'opt';
     btn.type = 'button';
     btn.textContent = e.question;
+
+    const primaryKeyword =
+      Array.isArray(e.keywords) && e.keywords.length
+        ? e.keywords[0]
+        : e.question;
+
     btn.addEventListener('click', ev => {
       ev.stopPropagation();
-      selectRoot.classList.remove('open');
-      handleSend(e.question, { resetDropdown: true });
+      ddRoot.classList.remove('open');
+      handleSend(e.question, {
+        keyword: primaryKeyword,
+        resetDropdown: true
+      });
     });
+
     li.appendChild(btn);
-    selectMenu.appendChild(li);
+    ddMenu.appendChild(li);
   });
 }
 
-selectTrigger.addEventListener('click', e => {
+ddTrigger.addEventListener('click', e => {
   e.stopPropagation();
-  selectRoot.classList.toggle('open');
-  selectTrigger.setAttribute(
+  ddRoot.classList.toggle('open');
+  ddTrigger.setAttribute(
     'aria-expanded',
-    selectRoot.classList.contains('open') ? 'true' : 'false'
+    ddRoot.classList.contains('open') ? 'true' : 'false'
   );
 });
 
 document.addEventListener('click', e => {
-  if (!selectRoot.contains(e.target)) {
-    selectRoot.classList.remove('open');
-    selectTrigger.setAttribute('aria-expanded', 'false');
+  if (!ddRoot.contains(e.target)) {
+    ddRoot.classList.remove('open');
+    ddTrigger.setAttribute('aria-expanded', 'false');
   }
 });
 
@@ -171,22 +178,34 @@ resetBtn.addEventListener('click', () => {
 catBar.addEventListener('click', e => {
   const btn = e.target.closest('.chip');
   if (!btn) return;
-  currentCategory = btn.dataset.cat;
-  catBar.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+  const scope = btn.dataset.scope;
+  if (!scope) return;
+  currentScope = scope;
+  catBar.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  selectLabel.textContent = 'Choose a question';
+  ddLabel.textContent = 'Choose a question';
   populateDropdown();
+});
+
+navTabs.forEach(btn => {
+  btn.addEventListener('click', () => {
+    navTabs.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const view = btn.dataset.view;
+    if (view === 'chat') {
+      viewChat.classList.remove('hidden');
+      viewAbout.classList.add('hidden');
+    } else {
+      viewAbout.classList.remove('hidden');
+      viewChat.classList.add('hidden');
+    }
+  });
 });
 
 async function boot() {
   const res = await fetch('./faq.json', { cache: 'no-cache' });
   FAQ = await res.json();
   buildIndex(FAQ);
-
-  currentCategory = FAQ[0]?.category || 'personal';
-  const firstChip = document.querySelector(`.chip[data-cat="${currentCategory}"]`);
-  if (firstChip) firstChip.classList.add('active');
-
   populateDropdown();
 }
 
