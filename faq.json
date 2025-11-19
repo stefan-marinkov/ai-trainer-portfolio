@@ -17,10 +17,7 @@
       "birth",
       "birthday",
       "dateofbirth"
-    ],
-    "id": "personal-what-is-my-dob",
-    "createdAt": "2025-11-17T23:00:07.856896Z",
-    "updatedAt": "2025-11-17T23:00:07.856896Z"
+    ]
   },
   {
     "category": "personal",
@@ -35,10 +32,7 @@
       "about",
       "profile",
       "me"
-    ],
-    "id": "personal-tell-me-about-me",
-    "createdAt": "2025-11-17T23:00:07.856896Z",
-    "updatedAt": "2025-11-17T23:00:07.856896Z"
+    ]
   },
   {
     "category": "technical",
@@ -55,10 +49,7 @@
       "working",
       "crash",
       "issue"
-    ],
-    "id": "technical-app-not-working",
-    "createdAt": "2025-11-17T23:00:07.856896Z",
-    "updatedAt": "2025-11-17T23:00:07.856896Z"
+    ]
   },
   {
     "category": "technical",
@@ -76,10 +67,7 @@
       "login",
       "account",
       "change"
-    ],
-    "id": "technical-how-to-reset-password",
-    "createdAt": "2025-11-17T23:00:07.856896Z",
-    "updatedAt": "2025-11-17T23:00:07.856896Z"
+    ]
   },
   {
     "category": "other",
@@ -94,10 +82,7 @@
       "general",
       "misc",
       "other"
-    ],
-    "id": "other-general-question",
-    "createdAt": "2025-11-17T23:00:07.856896Z",
-    "updatedAt": "2025-11-17T23:00:07.856896Z"
+    ]
   },
   {
     "category": "other",
@@ -112,9 +97,6 @@
       "help",
       "support",
       "assist"
-    ],
-    "id": "other-help",
-    "createdAt": "2025-11-17T23:00:07.856896Z",
-    "updatedAt": "2025-11-17T23:00:07.856896Z"
+    ]
   }
 ]
